@@ -29,7 +29,7 @@ function render(){
   const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease '+p.title);
   const qty=document.createElement('span');qty.textContent=quantity;
   const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Increase '+p.title);
-  const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.className='elv-cart-remove';
+  const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.className='elv-cart-remove';remove.setAttribute('aria-label','Remove '+p.title+' from cart');
   minus.addEventListener('click',()=>change(p.sku,quantity-1));plus.addEventListener('click',()=>change(p.sku,quantity+1));remove.addEventListener('click',()=>change(p.sku,0));
   controls.append(minus,qty,plus,remove);body.append(title,price,controls);item.append(img,body);panel.append(item);
  }
