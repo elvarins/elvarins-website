@@ -1268,5 +1268,44 @@
     },
     "blocker": "Fresh signed-in EE wholesale cost, availability, MAP, permitted sales-channel and exact multi-photo verification was unavailable, so no new product, brand or processed SKU was added.",
     "preserved": "Catalog data and processed SKUs, owner-approved offers, product photography, galleries, checkout/payment configuration, email/DNS, Frontier pause and reduced-motion safeguards were unchanged."
+  },
+  "latestCartControlAccessibility": {
+    "date": "2026-11-29",
+    "focus": "Product-specific accessible cart controls and live desktop/mobile verification",
+    "changes": [
+      "Gave every cart Remove control a product-specific accessible label while preserving the short visible text",
+      "Updated the production Worker transformation and bumped the immutable cart asset version",
+      "Added source and exact production regression coverage for product-specific remove controls"
+    ],
+    "catalogProducts": 78,
+    "newProductsAdded": 0,
+    "newBrandsAdded": [],
+    "research": {
+      "checkedOn": "2026-11-29",
+      "officialReferences": [
+        "https://www.entertainmentearth.com/s/banpresto/c",
+        "https://www.target.com/c/action-figures-playsets-toys/banpresto/-/N-5xt88Z4ssyj",
+        "https://www.bestbuy.com/site/shop/anime-collectibles"
+      ],
+      "finding": "Entertainment Earth showed 709 Banpresto items including a newly arrived $29.99 compact figure; Target showed 46 Banpresto figure results with many current prices around $29.99; Best Buy showed anime collectibles around $16.66 to $29.84. Demand and assortment depth are visible, but direct price competition is strong.",
+      "nextCategory": "Anime & Manga Figures",
+      "nextBrand": "Banpresto",
+      "recommendation": "Research compact Banpresto figures first, but publish only exact SKUs that pass fresh signed-in EE unit cost, availability, MAP, channel permission and two or more exact photos. At the required 1.50x pricing rule, reject candidates that cannot compete against common $20 to $35 retail prices after shipping, packing, payment fees and returns."
+    },
+    "verification": {
+      "status": "Live and verified",
+      "sourceCommit": "a9ec3abc1225a6817731672ead8831c9fa5a1c57",
+      "cloudflareBuild": "5aa7c418-816d-44bf-9dce-04d5afd85c83; success on the exact source commit",
+      "productionSmoke": "Production Worker, versioned cart asset, dialog naming, product-specific remove labels, offer, buy box, motion guard and checkout threshold passed",
+      "checkoutRegression": "Checkout availability and $149 inclusive shipping-boundary tests passed; payment configuration was unchanged",
+      "sitemap": "103 sitemap pages and 248 internal link, asset and fragment targets passed",
+      "catalogIntegrity": "78 unique synchronized products and 19 valid barcodes",
+      "desktop": "Live two-item Chromium cart announced Remove plus each exact product title, focused Close cart on open and rendered fully within the viewport after its purposeful drawer animation",
+      "mobile": "390x844 live mobile rendering showed a readable cart, close control, subtotal, shipping progress, disabled empty-cart checkout, continue-shopping control and returns link without horizontal clipping",
+      "reducedMotion": "Production smoke confirmed the existing prefers-reduced-motion guard; no new visual motion was introduced",
+      "email": "Working email and DNS configuration were unchanged"
+    },
+    "blocker": "Fresh signed-in EE wholesale cost, availability, MAP, permitted sales-channel and exact multi-photo verification was unavailable, so no new product, brand or processed SKU was added.",
+    "preserved": "Catalog data and processed SKUs, product imagery, galleries, checkout/payment configuration, owner-approved offers, email/DNS, Frontier pause and reduced-motion safeguards were unchanged."
   }
 }
