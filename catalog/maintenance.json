@@ -1307,5 +1307,44 @@
     },
     "blocker": "Fresh signed-in EE wholesale cost, availability, MAP, permitted sales-channel and exact multi-photo verification was unavailable, so no new product, brand or processed SKU was added.",
     "preserved": "Catalog data and processed SKUs, product imagery, galleries, checkout/payment configuration, owner-approved offers, email/DNS, Frontier pause and reduced-motion safeguards were unchanged."
+  },
+  "latestCartCountAccessibility": {
+    "date": "2026-11-30",
+    "focus": "Expose the current cart item count to assistive technology",
+    "changes": [
+      "Updated the cart launcher accessible name after every cart render so it announces the current item count with correct singular and plural wording",
+      "Bumped the production cart asset version so browsers receive the corrected script",
+      "Added source and exact production Worker regression coverage for the dynamic cart count label"
+    ],
+    "catalogProducts": 78,
+    "newProductsAdded": 0,
+    "newBrandsAdded": [],
+    "research": {
+      "checkedOn": "2026-11-30",
+      "officialReferences": [
+        "https://www.entertainmentearth.com/s/banpresto/mini-figures/cp",
+        "https://www.target.com/s/banpresto%2Bfigures",
+        "https://www.bestbuy.com/site/shop/anime-collectibles"
+      ],
+      "finding": "Entertainment Earth showed 56 Banpresto mini-figure items, including in-stock compact items at $26.99 to $29.99. Target showed 160 Banpresto figure results with visible sale pricing from $17.99 to $29.99, while Best Buy showed anime collectible examples around $16.66 to $34.99. Demand depth exists, but direct assortment and price competition is strong.",
+      "nextCategory": "Anime & Manga Figures",
+      "nextBrand": "Banpresto",
+      "recommendation": "Keep compact Banpresto mini-figures first in the research queue, but publish only exact SKUs that pass fresh signed-in EE unit cost, availability, MAP, permitted-channel and at least two exact permission-covered photo checks. Reject candidates whose 1.50x price is uncompetitive after packing, shipping, payment fees and return allowance."
+    },
+    "verification": {
+      "status": "Live and verified",
+      "sourceCommit": "a5dacd118ae1007897570c756f2848ee843032df",
+      "cloudflareBuild": "6582ca56-a95f-4a8c-8556-9570325d798a; success on exact source commit a5dacd118ae1007897570c756f2848ee843032df",
+      "productionSmoke": "Production storefront entrypoint, versioned cart asset, dynamic cart label, offer, product buy box, motion guard and checkout threshold passed",
+      "checkoutRegression": "Checkout availability and $149 inclusive shipping-boundary tests passed; checkout/payment configuration was not changed",
+      "sitemap": "103 sitemap pages and 248 internal link, asset and fragment targets passed",
+      "catalogIntegrity": "78 unique synchronized products and 19 valid barcodes",
+      "desktop": "Live Chromium exposed the launcher as Open shopping cart, 2 items and preserved the current desktop layout",
+      "mobile": "390x844 live mobile rendering showed stable header, search, navigation, offer and hero content without horizontal clipping",
+      "reducedMotion": "Existing reduced-motion production guard passed; no autoplay media, flashing, scroll hijacking or new decorative motion was introduced",
+      "email": "Working email and DNS configuration were not changed"
+    },
+    "blocker": "Fresh signed-in EE wholesale cost, availability, MAP, permitted sales-channel and exact multi-photo verification was unavailable, so no new product, brand or processed SKU was added.",
+    "preserved": "Catalog data and processed SKUs, owner-approved offers, product photography and galleries, checkout/payment configuration, email/DNS, Frontier pause and reduced-motion safeguards were unchanged."
   }
 }
