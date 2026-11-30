@@ -34,7 +34,7 @@ function render(){
   controls.append(minus,qty,plus,remove);body.append(title,price,controls);item.append(img,body);panel.append(item);
  }
  if(!list.length){const el=document.createElement('p');el.textContent='Your cart is empty. Browse the catalog to add your favorites.';panel.append(el)}
- $('elv-cart-count').textContent=count;subtotal.textContent='Items subtotal: '+fmt(total/100);checkout.disabled=!list.length||!checkoutAvailable;
+ $('elv-cart-count').textContent=count;launcher.setAttribute('aria-label','Open shopping cart, '+count+' item'+(count===1?'':'s'));subtotal.textContent='Items subtotal: '+fmt(total/100);checkout.disabled=!list.length||!checkoutAvailable;
  $('elv-free-shipping').value=Math.min(total,FREE_SHIPPING_CENTS);
  $('elv-free-shipping-label').textContent=total>=FREE_SHIPPING_CENTS?'Free U.S. shipping unlocked':fmt((FREE_SHIPPING_CENTS-total)/100)+' away from free U.S. shipping';
 }
