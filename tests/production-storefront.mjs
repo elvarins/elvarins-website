@@ -32,7 +32,7 @@ try{
  assert.equal(home.status,200);
  const html=await home.text();
  assert.match(html,/data-elv-refresh="home"/);
- assert.match(html,/\/cart\.js\?v=cart-count-20261130/);
+ assert.match(html,/\/cart\.js\?v=cart-quantity-20261201/);
  assert.match(html,/Free shipping <span>at \$149\+<\/span>/);
  assert.match(html,/shipping-offer-v1\.jpg/);
  assert.equal((html.match(/id="shipping-promo-dialog"/g)||[]).length,1);
@@ -71,6 +71,7 @@ try{
  assert.match(cart,/<h2 id="elv-cart-title">Your shopping cart<\/h2>/);
  assert.match(cart,/remove\.setAttribute\('aria-label','Remove '\+p\.title\+' from cart'\)/);
  assert.match(cart,/launcher\.setAttribute\('aria-label','Open shopping cart, '\+count\+' item'\+\(count===1\?'':'s'\)\)/);
+ assert.match(cart,/qty\.setAttribute\('aria-label','Quantity for '\+p\.title\+': '\+quantity\)/);
  assert.match(cart,/FREE_SHIPPING_CENTS=14900/);
  assert.match(cart,/Online payment is not available yet/);
  assert.doesNotMatch(cart,/\ninitProductReviews\(\);\n/);

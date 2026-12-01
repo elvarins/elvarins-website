@@ -37,6 +37,7 @@ try{
  check(cartSource.includes("dialog.setAttribute('aria-labelledby','elv-cart-title')")&&cartSource.includes('<h2 id="elv-cart-title">Your shopping cart</h2>'),'Cart dialog has a programmatic accessible name');
  check(cartSource.includes("remove.setAttribute('aria-label','Remove '+p.title+' from cart')"),'Cart remove controls identify their product');
  check(cartSource.includes("launcher.setAttribute('aria-label','Open shopping cart, '+count+' item'+(count===1?'':'s'))"),'Cart launcher exposes the current item count');
+ check(cartSource.includes("const qty=document.createElement('output')")&&cartSource.includes("qty.setAttribute('aria-label','Quantity for '+p.title+': '+quantity)"),'Cart quantity exposes its product and current value');
  const versionedStyle=await mf.dispatchFetch(origin+'/style.css?v=cache-test'),unversionedStyle=await mf.dispatchFetch(origin+'/style.css'),productDocument=await mf.dispatchFetch(origin+catalog.products[0].url);
  check(versionedStyle.headers.get('Cache-Control')==='public, max-age=31536000, immutable','Versioned assets use long-lived immutable browser caching');
  check(unversionedStyle.headers.get('Cache-Control')==='public, max-age=0, must-revalidate','Unversioned assets continue to revalidate');
