@@ -26,9 +26,9 @@ function render(){
   const body=document.createElement('div');const title=document.createElement('strong');title.textContent=p.title;
   const price=document.createElement('p');price.textContent=fmt(p.price)+' each';
   const controls=document.createElement('div');controls.className='elv-cart-controls';
-  const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease '+p.title);
+  const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease quantity for '+p.title);minus.disabled=quantity<=1;
   const qty=document.createElement('output');qty.textContent=quantity;qty.setAttribute('aria-label','Quantity for '+p.title+': '+quantity);
-  const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Increase '+p.title);
+  const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Increase quantity for '+p.title);plus.disabled=quantity>=10;
   const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.className='elv-cart-remove';remove.setAttribute('aria-label','Remove '+p.title+' from cart');
   minus.addEventListener('click',()=>change(p.sku,quantity-1));plus.addEventListener('click',()=>change(p.sku,quantity+1));remove.addEventListener('click',()=>change(p.sku,0));
   controls.append(minus,qty,plus,remove);body.append(title,price,controls);item.append(img,body);panel.append(item);
