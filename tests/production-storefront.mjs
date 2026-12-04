@@ -32,6 +32,15 @@ try{
  assert.equal(home.status,200);
  const html=await home.text();
  assert.match(html,/data-elv-refresh="home"/);
+ assert.match(html, /class="department-hero-card showroom-toy" href="\/shop\?department=toys"/);
+ assert.match(html, /href="\/shop\?department=toys"[^>]*>All toys<\/a>/);
+ assert.match(html, /href="\/shop\?department=toys"[^>]*>Toys &amp; Collectibles<\/a>/);
+ const toyDepartment=await mf.dispatchFetch(origin+'/shop?department=toys');
+ assert.equal(toyDepartment.status,200);
+ const toyHtml=await toyDepartment.text();
+ assert.match(toyHtml, /<h1>Toys &amp; Collectibles<\/h1>/);
+ assert.match(toyHtml, /spider-man-brand-new-day-2-in-1-super-chompin-tank/);
+ assert.doesNotMatch(toyHtml, /seachem-prime-water-conditioner/);
  assert.match(html,/\/cart\.js\?v=cart-boundaries-20261202/);
  assert.match(html,/Free shipping <span>at \$149\+<\/span>/);
  assert.match(html,/shipping-offer-v1\.jpg/);

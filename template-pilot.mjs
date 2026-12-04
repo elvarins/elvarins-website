@@ -92,7 +92,7 @@ const quickView = p => '<dialog id="pilot-quick-'+esc(p.id)+'" class="pilot-dial
 
 function showroomHero(html,catalog) {
   const toy=catalog.byPath.get('/products/x-men-marvel-legends-archangel-x-force-6-inch-action-figure-hsg0585');
-  const toyCategory='<a class="department-hero-card showroom-toy" href="/collections/collectibles">'+
+  const toyCategory='<a class="department-hero-card showroom-toy" href="/shop?department=toys">'+
     (toy?.images[0]?image(toy.images[0],toy.title,false):'')+
     '<strong>Toys &amp; Collectibles</strong>'+(toy?.images[0]?'<span>Marvel Legends Archangel X-Force</span>':'')+'</a>';
   return html.replace(/(<section class="hero">)[\s\S]*?<\/section>/,section=>section
@@ -126,7 +126,10 @@ function featuredPetShelf(catalog,featured) {
 
 export function renderHomeCards(html,catalog) {
   const featured=new Map();
-  html=showroomHero(html,catalog);
+  html=showroomHero(html,catalog).replace(
+    /(<a\b[^>]*?\bhref=")(?:\/)?#shop("(?=[^>]*>\s*(?:Toys &amp; Collectibles|All toys)\s*<\/a>))/g,
+    '$1/shop?department=toys$2'
+  );
   const cards=html.replace(/<article\b[^>]*>[\s\S]*?<\/article>/g, article=>{
     const path=article.match(/href="(\/products\/[a-z0-9-]+)"/)?.[1];
     const product=path&&catalog.byPath.get(path);
