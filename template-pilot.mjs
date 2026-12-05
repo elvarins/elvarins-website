@@ -246,7 +246,9 @@ function catalogPage(url, catalog) {
   const hidden=key=>filters[key]?'<input type="hidden" name="'+key+'" value="'+esc(filters[key])+'">':'';
   const select=(key,label,options)=>'<label>'+label+'<select name="'+key+'">'+option(key,'All','')+options.map(v=>option(key,v,v)).join('')+'</select></label>';
   const check=(key,label)=>'<label class="pilot-check"><input type="checkbox" name="'+key+'" value="1"'+(filters[key]==='1'?' checked':'')+'> '+label+'</label>';
-  const clear=next({q:query});
+  const hasFacets=Boolean(filters.brand||filters.category||validNumber(filters.min)||validNumber(filters.max)||filters.stock==='1'||filters.photos==='1');
+  const clear=next({q:query,department:filters.department,sort:filters.sort});
+  const clearSearch=next({department:filters.department,sort:filters.sort});
   const chips=[['q',query],['department',departmentNames[filters.department]],['brand',filters.brand],['category',filters.category],
     ['min',validNumber(filters.min)?'From '+money(Number(filters.min)):''],['max',validNumber(filters.max)?'Up to '+money(Number(filters.max)):''],
     ['stock',filters.stock==='1'?'In stock':''],['photos',filters.photos==='1'?'With photos':'']]
@@ -260,14 +262,16 @@ function catalogPage(url, catalog) {
     '<button class="pilot-button pilot-outline pilot-filter-trigger" type="button" data-open-dialog="pilot-filters">Filters</button>'+
     '<form method="get" action="'+esc(path)+'" class="pilot-sort">'+keys.filter(k=>k!=='sort').map(hidden).join('')+
     '<label>Sort <select name="sort">'+Object.entries(sorts).map(([k,v])=>option('sort',v,k)).join('')+'</select></label><button type="submit" class="pilot-button pilot-outline">Apply</button></form></div>'+
-    (chips?'<nav class="pilot-filter-chips" aria-label="Active filters">'+chips+'<a href="'+clear+'">Clear filters</a></nav>':'')+
+    (chips?'<nav class="pilot-filter-chips" aria-label="Active filters">'+chips+(hasFacets?'<a href="'+clear+'">Clear filters</a>':'')+'</nav>':'')+
     '<div class="pilot-catalog"><dialog class="pilot-filters" id="pilot-filters" aria-labelledby="pilot-filter-heading" open><form method="dialog" class="pilot-filter-close"><button class="pilot-close" aria-label="Close filters">×</button></form>'+
     '<h2 id="pilot-filter-heading">Filters</h2><form method="get" action="'+esc(path)+'" class="pilot-filter-form">'+hidden('q')+hidden('department')+hidden('sort')+
     select('brand','Brand',brands)+select('category','Category',categories)+
     ['min','max'].map(k=>'<label>'+(k==='min'?'Minimum price':'Maximum price')+'<input name="'+k+'" type="number" min="0" max="9999999" step="0.01" value="'+esc(validNumber(filters[k])?filters[k]:'')+'"></label>').join('')+
-    check('stock','In stock only')+check('photos','With product photos')+'<button class="pilot-button" type="submit">Apply filters</button><a href="'+clear+'">Clear filters</a></form></dialog>'+
+    check('stock','In stock only')+check('photos','With product photos')+'<button class="pilot-button" type="submit">Apply filters</button>'+(hasFacets?'<a href="'+clear+'">Clear filters</a>':'')+'</form></dialog>'+
     '<div>'+(shown.length?'<div class="pilot-grid">'+shown.map(card).join('')+'</div>':
-    '<div class="pilot-empty"><h2>No matching products</h2><p>Try a different product name or clear your filters.</p><a class="pilot-button" href="'+next({})+'">Clear filters</a></div>')+
+    '<div class="pilot-empty"><h2>No matching products</h2><p>Try a different product name or adjust your filters.</p>'+
+      (hasFacets?'<a class="pilot-button" href="'+clear+'">Clear filters</a>':
+        query?'<a class="pilot-button" href="'+clearSearch+'">Clear search</a>':'')+'</div>')+
     (pageCount>1?'<nav class="pilot-pagination" aria-label="Catalog pages">'+(page>1?'<a rel="prev" href="'+next({...filters,page:page-1>1?page-1:''})+'">Previous</a>':'')+'<span>Page '+page+' of '+pageCount+'</span>'+
       (page<pageCount?'<a rel="next" href="'+next({...filters,page:page+1})+'">Next</a>':'')+'</nav>':'')+'</div></div>'+
     shown.map(quickView).join('')

@@ -41,6 +41,20 @@ try{
  assert.match(toyHtml, /<h1>Toys &amp; Collectibles<\/h1>/);
  assert.match(toyHtml, /spider-man-brand-new-day-2-in-1-super-chompin-tank/);
  assert.doesNotMatch(toyHtml, /seachem-prime-water-conditioner/);
+ assert.doesNotMatch(toyHtml, />Clear filters<\/a>/);
+ const filtered=await mf.dispatchFetch(origin+'/shop?department=toys&q=transformers&min=999999&sort=low');
+ const filteredHtml=await filtered.text();
+ assert.match(filteredHtml, /No matching products/);
+ const resets=[...filteredHtml.matchAll(/<a[^>]*href="([^"]+)"[^>]*>Clear filters<\/a>/g)].map(m=>m[1].replaceAll('&amp;','&'));
+ assert.equal(resets.length,3);
+ for(const reset of resets){
+  const u=new URL(reset,origin);
+  assert.deepEqual(Object.fromEntries(u.searchParams),{q:'transformers',department:'toys',sort:'low'});
+ }
+ const queryOnly=await mf.dispatchFetch(origin+'/shop?department=toys&q=zzzz-no-match');
+ const queryHtml=await queryOnly.text();
+ assert.match(queryHtml, /href="\/shop\?department=toys">Clear search<\/a>/);
+ assert.doesNotMatch(queryHtml, />Clear filters<\/a>/);
  assert.match(html,/\/cart\.js\?v=cart-boundaries-20261202/);
  assert.match(html,/Free shipping <span>at \$149\+<\/span>/);
  assert.match(html,/shipping-offer-v1\.jpg/);
