@@ -31,7 +31,8 @@ function icon(name) {
   return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>';
 }
 
-function layout({title,description,body,product,commerce=true,index=true,canonicalUrl,query=''}) {
+function layout({title,description,body,product,commerce=true,index=true,canonicalUrl,query='',searchDepartment=''}) {
+  const scope=Object.hasOwn(departmentNames,searchDepartment)?departmentNames[searchDepartment]:'';
   const url=product?canonical(product):canonicalUrl;
   const picture=product?.images[0];
   const schema = product ? {
@@ -52,7 +53,10 @@ function layout({title,description,body,product,commerce=true,index=true,canonic
     '<link rel="stylesheet" href="'+root+'/layout.css?v=9"><link rel="stylesheet" href="/storefront-header.css?v=1"></head><body class="pilot"><a class="pilot-skip" href="#pilot-main">Skip to content</a>'+
     '<header class="pilot-header"><nav class="pilot-shell pilot-nav" aria-label="Store navigation"><a class="pilot-wordmark" href="/"><img src="/logo.svg" alt="" width="32" height="32">Elvarins</a>'+
     '<a href="/shop">Shop all</a><a href="/contact">Contact</a>'+
-    '<form class="pilot-search" role="search" method="get" action="/shop"><label class="pilot-visually-hidden" for="pilot-search">Search products</label><input id="pilot-search" type="search" name="q" placeholder="Search products, brands or item numbers" maxlength="100" value="'+esc(query)+'"><button type="submit">Search</button></form>'+
+    '<form class="pilot-search" role="search" method="get" action="/shop">'+
+    (scope?'<input type="hidden" name="department" value="'+esc(searchDepartment)+'">':'')+
+    '<label class="pilot-visually-hidden" for="pilot-search">'+esc(scope?'Search '+scope:'Search products')+'</label>'+
+    '<input id="pilot-search" type="search" name="q" placeholder="'+esc(scope?'Search '+scope:'Search products, brands or item numbers')+'" maxlength="100" value="'+esc(query)+'"><button type="submit">Search</button></form>'+
     (commerce&&cartEnabled?'<button class="pilot-link" type="button" data-open-account="login">Sign in</button>':'')+'</nav></header>'+
     '<main class="pilot-shell" id="pilot-main">'+body+'</main><footer class="pilot-footer"><div class="pilot-shell"><a href="/contact">Contact form</a><a href="mailto:sales@elvarins.com">sales@elvarins.com</a></div></footer>'+
     (commerce&&cartEnabled?customerUI+
@@ -255,7 +259,7 @@ function catalogPage(url, catalog) {
     .filter(([,value])=>value).map(([key,value])=>'<a class="pilot-filter-chip" aria-label="Remove filter: '+esc(value)+'" href="'+next({...filters,[key]:''})+'">'+esc(value)+' <span aria-hidden="true">×</span></a>').join('');
   const sectionLinks=collection?'':'<nav class="pilot-departments" aria-label="Shop by department">'+Object.entries(departmentNames)
     .map(([key,label])=>'<a href="'+next({department:key,q:query})+'">'+esc(label)+'</a>').join('')+'</nav>';
-  return layout({title,description:describe,query,index:!keys.some(k=>filters[k]),
+  return layout({title,description:describe,query,searchDepartment:filters.department,index:!keys.some(k=>filters[k]),
     canonicalUrl:absolute(catalogUrl(page>1&&!keys.some(k=>filters[k])?{page}:{},path)),
     body:bread([],title)+'<section class="pilot-banner"><div><h1>'+esc(title)+'</h1></div></section>'+sectionLinks+
     '<div class="pilot-catalog-top"><p>'+found.length.toLocaleString('en-US')+(found.length===1?' result':' results')+'</p>'+

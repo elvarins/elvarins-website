@@ -39,6 +39,13 @@ try{
  assert.equal(toyDepartment.status,200);
  const toyHtml=await toyDepartment.text();
  assert.match(toyHtml, /<h1>Toys &amp; Collectibles<\/h1>/);
+ const toySearch=toyHtml.match(/<form class="pilot-search"[\s\S]*?<\/form>/)?.[0]||'';
+ assert.match(toySearch, /name="department" value="toys"/);
+ assert.match(toySearch, /Search Toys &amp; Collectibles/);
+ const allShop=await mf.dispatchFetch(origin+'/shop');
+ const allSearch=(await allShop.text()).match(/<form class="pilot-search"[\s\S]*?<\/form>/)?.[0]||'';
+ assert.match(allSearch, /name="q"/);
+ assert.doesNotMatch(allSearch, /name="department"/);
  assert.match(toyHtml, /spider-man-brand-new-day-2-in-1-super-chompin-tank/);
  assert.doesNotMatch(toyHtml, /seachem-prime-water-conditioner/);
  assert.doesNotMatch(toyHtml, />Clear filters<\/a>/);
