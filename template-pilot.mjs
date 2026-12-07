@@ -50,7 +50,7 @@ function layout({title,description,body,product,commerce=true,index=true,canonic
     (picture?'<meta property="og:image" content="'+esc(absolute(picture))+'">':'')+
     (schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':'')+
     '<link rel="stylesheet" href="/style.css">'+(commerce&&cartEnabled?'<link rel="stylesheet" href="/cart.css?v=contrast-2">':'')+
-    '<link rel="stylesheet" href="'+root+'/layout.css?v=9"><link rel="stylesheet" href="/storefront-header.css?v=1"></head><body class="pilot"><a class="pilot-skip" href="#pilot-main">Skip to content</a>'+
+    '<link rel="stylesheet" href="'+root+'/layout.css?v=12"><link rel="stylesheet" href="/storefront-header.css?v=1"></head><body class="pilot"><a class="pilot-skip" href="#pilot-main">Skip to content</a>'+
     '<header class="pilot-header"><nav class="pilot-shell pilot-nav" aria-label="Store navigation"><a class="pilot-wordmark" href="/"><img src="/logo.svg" alt="" width="32" height="32">Elvarins</a>'+
     '<a href="/shop">Shop all</a><a href="/contact">Contact</a>'+
     '<form class="pilot-search" role="search" method="get" action="/shop">'+
@@ -61,7 +61,7 @@ function layout({title,description,body,product,commerce=true,index=true,canonic
     '<main class="pilot-shell" id="pilot-main">'+body+'</main><footer class="pilot-footer"><div class="pilot-shell"><a href="/contact">Contact form</a><a href="mailto:sales@elvarins.com">sales@elvarins.com</a></div></footer>'+
     (commerce&&cartEnabled?customerUI+
       '<script src="/retail.js?v=account-6" defer></script><script src="/cart.js?v=design-refresh-13" defer></script>':'')+
-    '<script src="'+root+'/layout.js?v=6" defer></script></body></html>';
+    '<script src="'+root+'/layout.js?v=8" defer></script></body></html>';
 }
 
 const bread = (links, title) => '<nav class="pilot-breadcrumb" aria-label="Breadcrumb"><ol>'+[['Home','/'],...links].map(([label,url])=>
@@ -143,8 +143,8 @@ export function renderHomeCards(html,catalog) {
     return card(product,{home:true,photo});
   });
   return (cards.includes('class="hero"')?cards.replace(/(<section class="hero">[\s\S]*?<\/section>)/,(_,hero)=>hero+featuredPetShelf(catalog,featured)):cards)
-    .replace('</head>','<link rel="stylesheet" href="'+root+'/layout.css?v=11"></head>')
-    .replace('</body>',()=>[...featured.values()].map(quickView).join('')+'<script src="'+root+'/layout.js?v=7" defer></script></body>');
+    .replace('</head>','<link rel="stylesheet" href="'+root+'/layout.css?v=12"></head>')
+    .replace('</body>',()=>[...featured.values()].map(quickView).join('')+'<script src="'+root+'/layout.js?v=8" defer></script></body>');
 }
 
 function specGroups(p) {
@@ -216,7 +216,12 @@ function productPage(p, paymentLive, catalog) {
     '<div class="pilot-details">'+details.map(x=>'<details id="'+x.id+'" open><summary><h2>'+esc(x.title)+'</h2></summary><div class="pilot-detail-body">'+x.body+'</div></details>').join('')+'</div>'+
     (p.in_stock?'<div class="pilot-sticky" data-sticky-buy hidden><strong>'+money(p.price)+'</strong>'+action(p)+'</div>':'')+
     [...new Map([...related,...sameBrand].map(item=>[item.id,item])).values()].map(quickView).join('')+
-    (gallery.length?'<dialog class="pilot-dialog pilot-lightbox" id="pilot-zoom" aria-label="Enlarged product photo"><form method="dialog"><button class="pilot-close" aria-label="Close photo">×</button></form><img alt="'+esc(p.title)+'" width="640" height="640" referrerpolicy="no-referrer"></dialog>':'')
+    (gallery.length?'<dialog class="pilot-dialog pilot-lightbox" id="pilot-zoom" aria-label="Enlarged product photo"><form method="dialog"><button class="pilot-close" aria-label="Close photo">×</button></form><img alt="'+esc(p.title)+'" width="640" height="640" referrerpolicy="no-referrer">'+
+      (gallery.length>1?'<div class="pilot-zoom-controls" role="group" aria-label="Browse enlarged photos">'+
+        '<button class="pilot-outline pilot-button" type="button" data-zoom-step="-1" aria-label="Previous photo">Previous</button>'+
+        '<output class="pilot-zoom-count" aria-live="polite" aria-atomic="true"></output>'+
+        '<button class="pilot-outline pilot-button" type="button" data-zoom-step="1" aria-label="Next photo">Next</button></div>':'')+
+      '</dialog>':'')
   });
 }
 

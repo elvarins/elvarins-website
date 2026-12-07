@@ -83,6 +83,12 @@ try{
  assert.equal(product.status,200);
  const productHtml=await product.text();
  assert.match(productHtml,/class="pilot-product"/);
+ assert.match(productHtml,/layout\.js\?v=8/);
+ const lightbox=productHtml.match(/<dialog[^>]*id="pilot-zoom"[\s\S]*?<\/dialog>/)?.[0]||'';
+ assert.match(lightbox,/aria-label="Close photo"/);
+ assert.match(lightbox,/data-zoom-step="-1" aria-label="Previous photo"/);
+ assert.match(lightbox,/data-zoom-step="1" aria-label="Next photo"/);
+ assert.match(lightbox,/aria-live="polite"/);
  assert.match(productHtml,/data-in-stock="true">Availability confirmed before purchase/);
  assert.doesNotMatch(productHtml,/schema\.org\/InStock|>\s*In Stock\s*</i);
  assert.match(productHtml,/>\$54\.90</);

@@ -43,6 +43,9 @@ export const pilotStyles = String.raw`
 .pilot-dialog{width:min(94vw,470px);max-height:88dvh;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink);padding:22px;overflow:auto;margin:auto}
 .pilot-dialog::backdrop,.pilot-filters::backdrop{background:#14253a99}.pilot-close{width:44px;height:44px;float:right;display:grid;place-items:center;border:1px solid #7b8b9a;background:white;color:var(--ink);border-radius:8px;font-size:23px;cursor:pointer}.pilot-inquiry{display:grid;gap:9px}.pilot-inquiry label,.pilot-filter-form label{display:grid;gap:4px;font-size:14px;font-weight:650}
 .pilot-lightbox{width:min(94vw,730px)}.pilot-lightbox img{clear:both;aspect-ratio:1;height:auto}
+.pilot-zoom-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
+.pilot-zoom-count{font-variant-numeric:tabular-nums;text-align:center}
+.pilot-lightbox:has(.pilot-zoom-controls) img{max-height:calc(100dvh - 146px)}
 .pilot-sticky{position:fixed;inset:auto 0 0;z-index:20;background:white;box-shadow:0 -6px 20px #1729411d;min-height:calc(64px + env(safe-area-inset-bottom));padding:6px 16px calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px}.pilot-sticky .pilot-button{min-height:48px}.pilot:has(.pilot-sticky:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .pilot-banner{width:100%;aspect-ratio:1440 / 320;min-height:120px;display:grid;align-items:center;padding:clamp(14px,3vw,40px);background:linear-gradient(105deg,#e6eeed,#f9ede3);border-radius:14px}.pilot-banner h1,.pilot-banner p{margin:0 0 4px}.pilot-banner h1{font-size:clamp(24px,4vw,42px)}
 .pilot-catalog-top,.pilot-filter-chips,.pilot-pagination{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0}
@@ -375,6 +378,27 @@ export const pilotClient = String.raw`(() => {
       track.scrollTo({left:slide.offsetLeft-track.firstElementChild.offsetLeft,behavior:quiet.matches?'instant':'smooth'});
     }));
     const zoom=query('#pilot-zoom');
+    const zoomLinks=[...track.querySelectorAll('.pilot-zoom-link')];
+    const zoomPhoto=zoom.querySelector('img');
+    const zoomCount=zoom.querySelector('.pilot-zoom-count');
+    let zoomIndex=0;
+    const showZoomPhoto=index=>{
+      zoomIndex=(index+zoomLinks.length)%zoomLinks.length;
+      const link=zoomLinks[zoomIndex];
+      zoom.querySelector('.pilot-image-fallback')?.remove();
+      zoomPhoto.classList.remove('pilot-image-failed');
+      zoomPhoto.alt=link.querySelector('img').alt+' — photo '+(zoomIndex+1)+' of '+zoomLinks.length;
+      zoomPhoto.src=link.href;
+      if(zoomCount)zoomCount.textContent=(zoomIndex+1)+' / '+zoomLinks.length;
+    };
+    for(const step of zoom.querySelectorAll('[data-zoom-step]')){
+      step.addEventListener('click',()=>showZoomPhoto(zoomIndex+Number(step.dataset.zoomStep)));
+    }
+    if(zoomCount)zoom.addEventListener('keydown',event=>{
+      if(event.altKey||event.ctrlKey||event.metaKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+      event.preventDefault();
+      showZoomPhoto(zoomIndex+(event.key==='ArrowLeft'?-1:1));
+    });
     let touchOrigin=0;
     track.addEventListener('touchstart',()=>{touchOrigin=track.scrollLeft;},{passive:true});
     track.addEventListener('click',event=>{
@@ -382,9 +406,7 @@ export const pilotClient = String.raw`(() => {
       if(!link || Math.abs(track.scrollLeft-touchOrigin)>8 && event.pointerType==='touch')return;
       event.preventDefault();
       if(link.querySelector('.pilot-image-failed'))return;
-      zoom.querySelector('.pilot-image-fallback')?.remove();
-      zoom.querySelector('img').classList.remove('pilot-image-failed');
-      zoom.querySelector('img').src=link.href;
+      showZoomPhoto(zoomLinks.indexOf(link));
       zoom.showModal();
     });
 
