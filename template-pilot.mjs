@@ -50,7 +50,7 @@ function layout({title,description,body,product,commerce=true,index=true,canonic
     (picture?'<meta property="og:image" content="'+esc(absolute(picture))+'">':'')+
     (schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':'')+
     '<link rel="stylesheet" href="/style.css">'+(commerce&&cartEnabled?'<link rel="stylesheet" href="/cart.css?v=contrast-2">':'')+
-    '<link rel="stylesheet" href="'+root+'/layout.css?v=12"><link rel="stylesheet" href="/storefront-header.css?v=1"></head><body class="pilot"><a class="pilot-skip" href="#pilot-main">Skip to content</a>'+
+    '<link rel="stylesheet" href="'+root+'/layout.css?v=13"><link rel="stylesheet" href="/storefront-header.css?v=1"></head><body class="pilot"><a class="pilot-skip" href="#pilot-main">Skip to content</a>'+
     '<header class="pilot-header"><nav class="pilot-shell pilot-nav" aria-label="Store navigation"><a class="pilot-wordmark" href="/"><img src="/logo.svg" alt="" width="32" height="32">Elvarins</a>'+
     '<a href="/shop">Shop all</a><a href="/contact">Contact</a>'+
     '<form class="pilot-search" role="search" method="get" action="/shop">'+
@@ -143,7 +143,7 @@ export function renderHomeCards(html,catalog) {
     return card(product,{home:true,photo});
   });
   return (cards.includes('class="hero"')?cards.replace(/(<section class="hero">[\s\S]*?<\/section>)/,(_,hero)=>hero+featuredPetShelf(catalog,featured)):cards)
-    .replace('</head>','<link rel="stylesheet" href="'+root+'/layout.css?v=12"></head>')
+    .replace('</head>','<link rel="stylesheet" href="'+root+'/layout.css?v=13"></head>')
     .replace('</body>',()=>[...featured.values()].map(quickView).join('')+'<script src="'+root+'/layout.js?v=8" defer></script></body>');
 }
 

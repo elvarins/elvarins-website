@@ -45,7 +45,7 @@ export const pilotStyles = String.raw`
 .pilot-lightbox{width:min(94vw,730px)}.pilot-lightbox img{clear:both;aspect-ratio:1;height:auto}
 .pilot-zoom-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
 .pilot-zoom-count{font-variant-numeric:tabular-nums;text-align:center}
-.pilot-lightbox:has(.pilot-zoom-controls) img{max-height:calc(100dvh - 146px)}
+.pilot-lightbox:has(.pilot-zoom-controls) img{max-height:calc(88dvh - 150px)}
 .pilot-sticky{position:fixed;inset:auto 0 0;z-index:20;background:white;box-shadow:0 -6px 20px #1729411d;min-height:calc(64px + env(safe-area-inset-bottom));padding:6px 16px calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px}.pilot-sticky .pilot-button{min-height:48px}.pilot:has(.pilot-sticky:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .pilot-banner{width:100%;aspect-ratio:1440 / 320;min-height:120px;display:grid;align-items:center;padding:clamp(14px,3vw,40px);background:linear-gradient(105deg,#e6eeed,#f9ede3);border-radius:14px}.pilot-banner h1,.pilot-banner p{margin:0 0 4px}.pilot-banner h1{font-size:clamp(24px,4vw,42px)}
 .pilot-catalog-top,.pilot-filter-chips,.pilot-pagination{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0}
