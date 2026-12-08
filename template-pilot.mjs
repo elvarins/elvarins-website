@@ -26,6 +26,7 @@ function icon(name) {
     truck:'<path d="M2 5h12v12H2zM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
     returns:'<path d="M4 10h11a5 5 0 1 1 0 10h-3M9 5l-5 5 5 5"/>',
     lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/>',
+    expand:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',
     eye:'<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2"/>'
   };
   return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>';
@@ -50,7 +51,7 @@ function layout({title,description,body,product,commerce=true,index=true,canonic
     (picture?'<meta property="og:image" content="'+esc(absolute(picture))+'">':'')+
     (schema?'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>':'')+
     '<link rel="stylesheet" href="/style.css">'+(commerce&&cartEnabled?'<link rel="stylesheet" href="/cart.css?v=contrast-2">':'')+
-    '<link rel="stylesheet" href="'+root+'/layout.css?v=13"><link rel="stylesheet" href="/storefront-header.css?v=1"></head><body class="pilot"><a class="pilot-skip" href="#pilot-main">Skip to content</a>'+
+    '<link rel="stylesheet" href="'+root+'/layout.css?v=14"><link rel="stylesheet" href="/storefront-header.css?v=1"></head><body class="pilot"><a class="pilot-skip" href="#pilot-main">Skip to content</a>'+
     '<header class="pilot-header"><nav class="pilot-shell pilot-nav" aria-label="Store navigation"><a class="pilot-wordmark" href="/"><img src="/logo.svg" alt="" width="32" height="32">Elvarins</a>'+
     '<a href="/shop">Shop all</a><a href="/contact">Contact</a>'+
     '<form class="pilot-search" role="search" method="get" action="/shop">'+
@@ -143,7 +144,7 @@ export function renderHomeCards(html,catalog) {
     return card(product,{home:true,photo});
   });
   return (cards.includes('class="hero"')?cards.replace(/(<section class="hero">[\s\S]*?<\/section>)/,(_,hero)=>hero+featuredPetShelf(catalog,featured)):cards)
-    .replace('</head>','<link rel="stylesheet" href="'+root+'/layout.css?v=13"></head>')
+    .replace('</head>','<link rel="stylesheet" href="'+root+'/layout.css?v=14"></head>')
     .replace('</body>',()=>[...featured.values()].map(quickView).join('')+'<script src="'+root+'/layout.js?v=8" defer></script></body>');
 }
 
@@ -193,7 +194,8 @@ function productPage(p, paymentLive, catalog) {
   }
   const chips=[p.age_grade,p.specs?.scale||p.specs?.height||p.size,p.specs?.piece_count?p.specs.piece_count+' pieces':'',p.brand].filter(available);
   const gallery=p.images.slice(0,8);
-  const slides=gallery.map((src,i)=>'<div class="pilot-slide"><a class="pilot-zoom-link" href="'+esc(src)+'" aria-label="Zoom photo '+(i+1)+'">'+image(src,p.title,i!==0)+'</a></div>').join('');
+  const slides=gallery.map((src,i)=>'<div class="pilot-slide"><a class="pilot-zoom-link" href="'+esc(src)+'" aria-label="Enlarge photo '+(i+1)+' of '+gallery.length+'">'+image(src,p.title,i!==0)+
+    '<span class="pilot-enlarge-cue" aria-hidden="true">'+icon('expand')+' Enlarge photo</span></a></div>').join('');
   const controls = kind => gallery.map((src,i)=>'<button type="button" data-slide="'+i+'" aria-label="Photo '+(i+1)+'" aria-current="'+(i===0)+'">'+
     (kind==='thumb'?image(src,''):'<span aria-hidden="true"></span>')+'</button>').join('');
   return layout({title:p.title,description:p.meta_description||p.description,product:p,body:

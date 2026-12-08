@@ -1,4 +1,34 @@
 {
+  "latestScreen": {
+    "checkedOn": "2026-12-08",
+    "recommendedNextCategory": "Anime & Manga Figures",
+    "recommendedNextBrand": "Banpresto",
+    "decision": "Prioritize compact individually packaged Banpresto figures over case assortments and expensive boxed statues. This is a research priority, not authorization or confirmed demand.",
+    "supplierCheck": "Matched the designated workbook to the December 6 in-stock export. Secure EE redirected the exact product URL to sign-in. Confirm fresh account availability, one-piece cost, MAP and own-site sales permission before publication. Empty export cells do not clear MAP or channel requirements.",
+    "holds": [
+      {
+        "sku": "KTGP019",
+        "brand": "Kotobukiya",
+        "decision": "Hold on price and parcel size. The exact Fern statue has a public EE 12-image gallery and a $68.99 retail benchmark. The owner-rule item price exceeds that benchmark before shipping.",
+        "reference": "https://www.entertainmentearth.com/product/frieren-beyond-journeys-end-fern-oshi-works-statue/ktgp019"
+      },
+      {
+        "sku": "BLF2557091",
+        "brand": "Bandai Hobby Gunpla",
+        "decision": "Hold on price. Hub Hobby lists the exact UPC 4573102617941 for $16.99 before shipping; the owner-rule item price exceeds that benchmark.",
+        "reference": "https://www.hubhobby.com/bandai-2557091-razor-crest-plastic-model-kit.html"
+      },
+      {
+        "sku": "GN474181",
+        "brand": "Great Eastern Entertainment",
+        "decision": "Hold. The exact Gojo Bear Mascot plush has only one photo on public EE. At $20.99, the public EE item price is also below the owner-rule price.",
+        "reference": "https://www.entertainmentearth.com/product/jujutsu-kaisen-season-2-satoru-gojo-bear-mascot-6inch-plush/gn474181"
+      }
+    ],
+    "economicsGate": "Compare same-UPC delivered prices to the same ZIP, then subtract landed unit cost, packing, net postage, payment fees and expected return cost. Public availability and asking prices are not sell-through. No purchases, listings or processed SKU changes.",
+    "petResearch": "PetEdge shows a Nylabone Dura Chew variant (TF105 15). Verify exact feed, permitted channel and image rights before qualifying it; no new pet listing.",
+    "petReference": "https://www.petedge.com/brands/nylabone"
+  },
   "updatedOn": "2026-10-13",
   "sourceCatalog": {
     "name": "Sku List - Hot Off The Truck.xlsx",
