@@ -17,6 +17,7 @@ export const pilotStyles = String.raw`
 .pilot-slide{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:1;max-width:640px}
 .pilot-zoom-link{display:block;width:100%;height:100%;cursor:zoom-in;overflow:hidden}
 .pilot-enlarge-cue{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;border:1px solid #7b8b9a;border-radius:8px;background:white;color:var(--ink);padding:6px 9px;font-size:13px;font-weight:700;line-height:1.25;pointer-events:none}
+@media(max-width:1023px){.pilot-enlarge-cue{top:10px;bottom:auto}}
 .pilot-enlarge-cue svg{width:16px;height:16px}.pilot-zoom-link:has(.pilot-image-fallback) .pilot-enlarge-cue{display:none}
 .pilot-zoom-link:focus-visible .pilot-enlarge-cue{outline:2px solid #176778;outline-offset:2px}
 .pilot-slide img,.pilot-card-media img,.pilot-lightbox img{width:100%;height:100%;display:block;object-fit:contain;transition:opacity 250ms ease}

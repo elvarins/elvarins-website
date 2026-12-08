@@ -84,7 +84,7 @@ try{
  const productHtml=await product.text();
  assert.match(productHtml,/class="pilot-product"/);
  assert.match(productHtml,/layout\.js\?v=8/);
- assert.match(productHtml,/layout\.css\?v=14/);
+ assert.match(productHtml,/layout\.css\?v=15/);
  const zoomLinks=[...productHtml.matchAll(/<a class="pilot-zoom-link" href="([^"]+)" aria-label="Enlarge photo (\d+) of (\d+)"[^>]*>[\s\S]*?<span class="pilot-enlarge-cue" aria-hidden="true">[\s\S]*? Enlarge photo<\/span><\/a>/g)];
  assert.deepEqual(zoomLinks.map(link=>[link[2],link[3]]),[['1','4'],['2','4'],['3','4'],['4','4']]);
  assert.equal(new Set(zoomLinks.map(link=>link[1])).size,4);
